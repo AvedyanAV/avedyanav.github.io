@@ -1,0 +1,1304 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="Аведян Амаяк — Python-разработчик из Сочи. Django, DRF, FastAPI, Docker. Веб-приложения, REST API и автоматизация.">
+  <title>Аведян Амаяк | Python-разработчик</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/devicon.min.css">
+  <style>
+    :root {
+      --bg: #0d1117;
+      --bg-elevated: #161b22;
+      --bg-hover: #1c2129;
+      --border: #30363d;
+      --border-muted: #21262d;
+      --text: #c9d1d9;
+      --text-bright: #f0f6fc;
+      --text-muted: #8b949e;
+      --python: #3776AB;
+      --accent: #58a6ff;
+      --keyword: #ff7b72;
+      --class-name: #79c0ff;
+      --string: #a5d6ff;
+      --func: #d2a8ff;
+      --decorator: #ffa657;
+      --comment: #8b949e;
+      --success: #3fb950;
+      --radius: 12px;
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--bg);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .code-font {
+      font-family: 'Fira Code', 'JetBrains Mono', monospace;
+      font-weight: 500;
+    }
+
+    .keyword { color: var(--keyword); }
+    .class-name { color: var(--class-name); }
+    .string { color: var(--string); }
+    .func { color: var(--func); }
+    .variable { color: var(--decorator); }
+    .comment { color: var(--comment); font-style: italic; }
+    .bracket { color: var(--text); }
+
+    h1, h2, h3 {
+      font-family: 'Fira Code', 'JetBrains Mono', monospace;
+      font-weight: 500;
+      color: var(--text-bright);
+    }
+
+    h2 {
+      font-size: clamp(1.5rem, 4vw, 2rem);
+      margin-bottom: 2rem;
+      border-bottom: 1px solid var(--border-muted);
+      padding-bottom: 0.5rem;
+      display: inline-block;
+    }
+
+    .section-lead {
+      color: var(--text-muted);
+      max-width: 640px;
+      margin: -1rem 0 2rem;
+      font-size: 1.05rem;
+      line-height: 1.65;
+    }
+
+    /* Nav */
+    .nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      padding: 14px 0;
+      background: rgba(13, 17, 23, 0.75);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.3s ease, background 0.3s ease;
+    }
+
+    .nav.scrolled {
+      border-bottom-color: var(--border-muted);
+      background: rgba(13, 17, 23, 0.92);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .nav-brand {
+      font-family: 'Fira Code', monospace;
+      font-size: 0.95rem;
+      color: var(--text-bright);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .nav-brand span { color: var(--python); }
+
+    .nav-links {
+      display: flex;
+      gap: 4px;
+      list-style: none;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.875rem;
+      padding: 6px 12px;
+      border-radius: 8px;
+      transition: color 0.2s, background 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--text-bright);
+      background: var(--bg-elevated);
+    }
+
+    /* Hero */
+    header {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse 80% 50% at 20% 40%, rgba(55, 118, 171, 0.12) 0%, transparent 55%),
+        radial-gradient(ellipse 60% 40% at 80% 60%, rgba(88, 166, 255, 0.06) 0%, transparent 50%),
+        linear-gradient(160deg, #0d1117 0%, #12181f 50%, #0d1117 100%);
+      padding-top: 64px;
+    }
+
+    .hero-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(55, 118, 171, 0.07) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(55, 118, 171, 0.07) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: radial-gradient(ellipse at 35% 45%, black 20%, transparent 70%);
+      pointer-events: none;
+      animation: gridDrift 28s linear infinite;
+    }
+
+    @keyframes gridDrift {
+      from { transform: translate(0, 0); }
+      to { transform: translate(48px, 48px); }
+    }
+
+    .hero-glow {
+      position: absolute;
+      width: 420px;
+      height: 420px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(55, 118, 171, 0.18) 0%, transparent 70%);
+      top: 20%;
+      right: 10%;
+      pointer-events: none;
+      animation: glowPulse 6s ease-in-out infinite;
+    }
+
+    @keyframes glowPulse {
+      0%, 100% { opacity: 0.5; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.08); }
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      padding: 2rem 0 4rem;
+    }
+
+    .hero-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'Fira Code', monospace;
+      font-size: 0.85rem;
+      color: var(--python);
+      margin-bottom: 1.25rem;
+      opacity: 0;
+      animation: fadeSlideUp 0.7s var(--ease-out) 0.1s forwards;
+    }
+
+    .hero-label::before {
+      content: '';
+      width: 8px;
+      height: 8px;
+      background: var(--success);
+      border-radius: 50%;
+      animation: statusPulse 2s ease-out infinite;
+    }
+
+    @keyframes statusPulse {
+      0% { box-shadow: 0 0 0 0 rgba(63, 185, 80, 0.45); }
+      70% { box-shadow: 0 0 0 8px rgba(63, 185, 80, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(63, 185, 80, 0); }
+    }
+
+    .hero-name {
+      font-size: clamp(2.5rem, 8vw, 4.5rem);
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      color: var(--text-bright);
+      letter-spacing: -0.02em;
+      opacity: 0;
+      animation: fadeSlideUp 0.7s var(--ease-out) 0.25s forwards;
+    }
+
+    .hero-dev {
+      font-size: clamp(0.9rem, 2.6vw, 1.3rem);
+      margin: 1.25rem 0 1.5rem;
+      background: rgba(22, 27, 34, 0.85);
+      display: inline-block;
+      padding: 1.15rem 1.5rem;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      line-height: 1.85;
+      position: relative;
+      overflow: hidden;
+      opacity: 0;
+      animation: fadeSlideUp 0.7s var(--ease-out) 0.4s forwards;
+      box-shadow: 0 0 0 1px rgba(55, 118, 171, 0.08), 0 16px 40px rgba(0, 0, 0, 0.25);
+    }
+
+    .hero-dev::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(88, 166, 255, 0.06), transparent);
+      animation: codeShine 4s ease-in-out 1.2s infinite;
+    }
+
+    @keyframes codeShine {
+      0% { left: -100%; }
+      40%, 100% { left: 150%; }
+    }
+
+    .cursor-blink {
+      display: inline-block;
+      width: 8px;
+      height: 1.1em;
+      background: var(--python);
+      margin-left: 2px;
+      vertical-align: text-bottom;
+      animation: blink 1s step-end infinite;
+    }
+
+    @keyframes blink { 50% { opacity: 0; } }
+
+    .hero-usp {
+      font-size: 1.15rem;
+      max-width: 680px;
+      color: var(--text-muted);
+      margin: 1.75rem 0;
+      line-height: 1.65;
+      opacity: 0;
+      animation: fadeSlideUp 0.7s var(--ease-out) 0.55s forwards;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 0.5rem;
+      opacity: 0;
+      animation: fadeSlideUp 0.7s var(--ease-out) 0.62s forwards;
+    }
+
+    .meta-chip {
+      font-family: 'Fira Code', monospace;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .meta-chip i { color: var(--accent); font-size: 0.7rem; }
+
+    .btn-group {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-top: 2rem;
+      opacity: 0;
+      animation: fadeSlideUp 0.7s var(--ease-out) 0.7s forwards;
+    }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 8px;
+      font-weight: 500;
+      font-family: 'Inter', sans-serif;
+      text-decoration: none;
+      transition: transform 0.2s var(--ease-out), background 0.2s, border-color 0.2s, box-shadow 0.2s;
+      border: 1px solid transparent;
+      font-size: 0.95rem;
+      cursor: pointer;
+      background-color: var(--bg-elevated);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn:hover { transform: translateY(-2px); }
+    .btn:active { transform: translateY(0); }
+
+    .btn-primary {
+      background: var(--python);
+      border-color: var(--python);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: #4a86c2;
+      border-color: #4a86c2;
+      box-shadow: 0 8px 24px rgba(55, 118, 171, 0.35);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--border);
+    }
+
+    .btn-outline:hover {
+      background: var(--bg-elevated);
+      border-color: var(--accent);
+      color: var(--text-bright);
+    }
+
+    section {
+      padding: 5.5rem 0;
+      border-bottom: 1px solid var(--border-muted);
+    }
+
+    /* About */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 32px;
+      margin-top: 0.5rem;
+    }
+
+    .about-block h3 {
+      font-size: 1rem;
+      margin-bottom: 0.85rem;
+      color: var(--accent);
+    }
+
+    .about-block p,
+    .about-block li {
+      color: var(--text-muted);
+      line-height: 1.65;
+      font-size: 0.98rem;
+    }
+
+    .about-block ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .about-block li {
+      padding-left: 18px;
+      position: relative;
+    }
+
+    .about-block li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0.55em;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--python);
+    }
+
+    /* Skills */
+    .skill-group { margin-bottom: 2.25rem; }
+    .skill-group:last-child { margin-bottom: 0; }
+
+    .skill-group h4 {
+      font-family: 'Fira Code', monospace;
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+      font-weight: 500;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .skill-group h4 i { color: var(--python); font-size: 0.85rem; }
+
+    .skills-cloud {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .skill-badge {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text);
+      transition: transform 0.25s var(--ease-out), border-color 0.25s, background 0.25s, box-shadow 0.25s;
+      opacity: 0;
+      transform: translateY(16px);
+    }
+
+    .skill-badge.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .skill-badge i,
+    .skill-badge .devicon {
+      font-size: 1.15rem;
+      line-height: 1;
+      transition: transform 0.25s var(--ease-out);
+    }
+
+    .skill-badge:hover {
+      border-color: var(--badge-color, var(--accent));
+      background: var(--bg-hover);
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+    }
+
+    .skill-badge:hover i,
+    .skill-badge:hover .devicon {
+      transform: scale(1.12);
+      color: var(--badge-color, var(--accent));
+    }
+
+    .skill-badge[data-tech="python"] { --badge-color: #3776AB; }
+    .skill-badge[data-tech="django"] { --badge-color: #092E20; }
+    .skill-badge[data-tech="drf"] { --badge-color: #a30000; }
+    .skill-badge[data-tech="fastapi"] { --badge-color: #009688; }
+    .skill-badge[data-tech="flask"] { --badge-color: #8b949e; }
+    .skill-badge[data-tech="postgres"] { --badge-color: #336791; }
+    .skill-badge[data-tech="sqlite"] { --badge-color: #003B57; }
+    .skill-badge[data-tech="docker"] { --badge-color: #2496ED; }
+    .skill-badge[data-tech="compose"] { --badge-color: #2496ED; }
+    .skill-badge[data-tech="github"] { --badge-color: #f0f6fc; }
+    .skill-badge[data-tech="git"] { --badge-color: #F05032; }
+    .skill-badge[data-tech="cicd"] { --badge-color: #2088FF; }
+    .skill-badge[data-tech="nginx"] { --badge-color: #009639; }
+    .skill-badge[data-tech="linux"] { --badge-color: #FCC624; }
+    .skill-badge[data-tech="pytorch"] { --badge-color: #EE4C2C; }
+    .skill-badge[data-tech="numpy"] { --badge-color: #4DABCF; }
+    .skill-badge[data-tech="celery"] { --badge-color: #37814A; }
+    .skill-badge[data-tech="redis"] { --badge-color: #DC382D; }
+    .skill-badge[data-tech="poetry"] { --badge-color: #60A5FA; }
+    .skill-badge[data-tech="pytest"] { --badge-color: #0A9EDC; }
+    .skill-badge[data-tech="flake8"] { --badge-color: #3776AB; }
+    .skill-badge[data-tech="html"] { --badge-color: #E34F26; }
+    .skill-badge[data-tech="css"] { --badge-color: #1572B6; }
+    .skill-badge[data-tech="rest"] { --badge-color: #58a6ff; }
+    .skill-badge[data-tech="telegram"] { --badge-color: #26A5E4; }
+    .skill-badge[data-tech="json"] { --badge-color: #F5A623; }
+    .skill-badge[data-tech="sql"] { --badge-color: #336791; }
+    .skill-badge[data-tech="pycharm"] { --badge-color: #21D789; }
+
+    /* Projects */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+      margin-top: 0.5rem;
+    }
+
+    .project-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+      transition: transform 0.3s var(--ease-out), border-color 0.3s, box-shadow 0.3s;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .project-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--python), var(--accent));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.35s var(--ease-out);
+    }
+
+    .project-card:hover {
+      border-color: rgba(88, 166, 255, 0.45);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+      transform: translateY(-6px);
+    }
+
+    .project-card:hover::before { transform: scaleX(1); }
+
+    .project-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: rgba(55, 118, 171, 0.15);
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1rem;
+      font-size: 1.1rem;
+    }
+
+    .project-title {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 0.7rem;
+      color: var(--text-bright);
+      font-family: 'Fira Code', monospace;
+      line-height: 1.35;
+    }
+
+    .project-desc {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      flex: 1;
+      margin-bottom: 1rem;
+      line-height: 1.55;
+    }
+
+    .project-highlights {
+      list-style: none;
+      margin: 0 0 1.1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .project-highlights li {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      padding-left: 14px;
+      position: relative;
+      line-height: 1.45;
+    }
+
+    .project-highlights li::before {
+      content: '▸';
+      position: absolute;
+      left: 0;
+      color: var(--python);
+      font-size: 0.7rem;
+    }
+
+    .project-tech {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 0 0 1.25rem;
+    }
+
+    .tech-tag {
+      background: #21262d;
+      padding: 3px 10px;
+      border-radius: 6px;
+      font-size: 0.72rem;
+      font-family: 'Fira Code', monospace;
+      color: var(--class-name);
+    }
+
+    .project-links {
+      display: flex;
+      gap: 12px;
+      margin-top: auto;
+    }
+
+    .project-links .btn {
+      font-size: 0.85rem;
+      padding: 8px 14px;
+    }
+
+    /* Career */
+    .career-item {
+      border-left: 2px solid var(--border);
+      padding-left: 28px;
+      margin-bottom: 2.75rem;
+      position: relative;
+    }
+
+    .career-item:last-child { margin-bottom: 0; }
+
+    .career-item::before {
+      content: '';
+      width: 12px;
+      height: 12px;
+      background: var(--bg);
+      border: 2px solid var(--python);
+      border-radius: 50%;
+      position: absolute;
+      left: -7px;
+      top: 4px;
+      transition: background 0.3s, box-shadow 0.3s;
+    }
+
+    .career-item.visible::before {
+      background: var(--python);
+      box-shadow: 0 0 0 4px rgba(55, 118, 171, 0.25);
+    }
+
+    .career-date {
+      font-family: 'Fira Code', monospace;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .career-role {
+      font-weight: 600;
+      font-size: 1.15rem;
+      color: var(--text-bright);
+      line-height: 1.35;
+    }
+
+    .career-company {
+      color: var(--class-name);
+      margin: 0.25rem 0 0.65rem;
+      font-size: 0.95rem;
+    }
+
+    .career-desc {
+      color: var(--text-muted);
+      line-height: 1.6;
+      margin-bottom: 0.75rem;
+    }
+
+    .career-results {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 0.75rem;
+    }
+
+    .career-results li {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      padding-left: 16px;
+      position: relative;
+      line-height: 1.5;
+    }
+
+    .career-results li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0.55em;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--success);
+    }
+
+    .career-results li strong {
+      color: var(--text-bright);
+      font-weight: 600;
+    }
+
+    /* Education */
+    .edu-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+      display: flex;
+      gap: 18px;
+      align-items: flex-start;
+      max-width: 640px;
+    }
+
+    .edu-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: rgba(55, 118, 171, 0.15);
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      flex-shrink: 0;
+    }
+
+    .edu-year {
+      font-family: 'Fira Code', monospace;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .edu-title {
+      font-weight: 600;
+      color: var(--text-bright);
+      font-size: 1.1rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .edu-place { color: var(--class-name); font-size: 0.95rem; }
+
+    /* Contact */
+    .contact-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin: 2rem 0;
+    }
+
+    .contact-link {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 1rem;
+      color: var(--text);
+      text-decoration: none;
+      padding: 14px 20px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      transition: transform 0.25s var(--ease-out), border-color 0.25s, color 0.25s, box-shadow 0.25s;
+    }
+
+    .contact-link i {
+      font-size: 1.25rem;
+      color: var(--accent);
+      transition: transform 0.25s var(--ease-out);
+      width: 1.4rem;
+      text-align: center;
+    }
+
+    .contact-link:hover {
+      color: var(--text-bright);
+      border-color: var(--accent);
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+    }
+
+    .contact-link:hover i { transform: scale(1.1); }
+
+    .contact-link .contact-sub {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+      font-family: 'Fira Code', monospace;
+    }
+
+    .location-note {
+      color: var(--text-muted);
+      margin-top: 2rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      line-height: 1.55;
+      max-width: 560px;
+    }
+
+    .location-note i {
+      color: var(--accent);
+      margin-top: 4px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2.5rem 0;
+      color: #484f58;
+      font-family: 'Fira Code', monospace;
+      font-size: 0.85rem;
+    }
+
+    footer .sub {
+      font-size: 0.75rem;
+      margin-top: 0.5rem;
+      display: block;
+    }
+
+    .fade-up {
+      opacity: 0;
+      transform: translateY(36px);
+      transition: opacity 0.7s var(--ease-out), transform 0.7s var(--ease-out);
+    }
+
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .fade-up-delay-1 { transition-delay: 0.06s; }
+    .fade-up-delay-2 { transition-delay: 0.12s; }
+    .fade-up-delay-3 { transition-delay: 0.18s; }
+    .fade-up-delay-4 { transition-delay: 0.24s; }
+    .fade-up-delay-5 { transition-delay: 0.3s; }
+    .fade-up-delay-6 { transition-delay: 0.36s; }
+
+    @media (max-width: 800px) {
+      .about-grid { grid-template-columns: 1fr; gap: 28px; }
+    }
+
+    @media (max-width: 700px) {
+      .nav-links { display: none; }
+
+      .btn-group { flex-direction: column; }
+      .btn-group .btn { justify-content: center; }
+
+      section { padding: 3.5rem 0; }
+
+      .hero-dev {
+        font-size: 0.78rem;
+        padding: 0.9rem 1rem;
+        width: 100%;
+      }
+
+      .contact-links { flex-direction: column; }
+      .contact-link { width: 100%; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+
+      .fade-up,
+      .skill-badge,
+      .hero-label,
+      .hero-name,
+      .hero-dev,
+      .hero-usp,
+      .hero-meta,
+      .btn-group {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav" id="nav">
+    <div class="container nav-inner">
+      <a href="#" class="nav-brand">Avedyan<span>.</span>AV</a>
+      <ul class="nav-links">
+        <li><a href="#about">Обо мне</a></li>
+        <li><a href="#skills">Стек</a></li>
+        <li><a href="#projects">Проекты</a></li>
+        <li><a href="#career">Опыт</a></li>
+        <li><a href="#education">Образование</a></li>
+        <li><a href="#contact">Контакты</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <header>
+    <div class="hero-grid" aria-hidden="true"></div>
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="container hero-content">
+      <div class="hero-label">open to work · full-time / remote / hybrid</div>
+      <h1 class="hero-name">Аведян Амаяк</h1>
+      <div class="hero-dev code-font">
+        <span class="keyword">class</span> <span class="class-name">Avedyan_Amayak</span><span class="bracket">:</span><br>
+        &nbsp;&nbsp;<span class="keyword">def</span> <span class="func">__init__</span><span class="bracket">(</span><span class="variable">self</span><span class="bracket">):</span><br>
+        &nbsp;&nbsp;&nbsp;&nbsp;<span class="variable">self</span>.<span class="variable">role</span> <span class="bracket">=</span> <span class="string">"Python-разработчик"</span><br>
+        &nbsp;&nbsp;&nbsp;&nbsp;<span class="variable">self</span>.<span class="variable">location</span> <span class="bracket">=</span> <span class="string">"Сочи, Россия"</span><br>
+        &nbsp;&nbsp;&nbsp;&nbsp;<span class="variable">self</span>.<span class="variable">focus</span> <span class="bracket">=</span> <span class="bracket">[</span><span class="string">"Django"</span>, <span class="string">"DRF"</span>, <span class="string">"FastAPI"</span>, <span class="string">"Docker"</span><span class="bracket">]</span><span class="cursor-blink" aria-hidden="true"></span>
+      </div>
+      <p class="hero-usp">
+        Создаю веб-приложения, REST API и системы автоматизации. Специализируюсь на чистой архитектуре, контейнеризации и полном цикле backend-разработки — от проектирования моделей до деплоя.
+      </p>
+      <div class="hero-meta">
+        <span class="meta-chip"><i class="fas fa-briefcase"></i> опыт 2+ года</span>
+        <span class="meta-chip"><i class="fas fa-language"></i> English B2</span>
+        <span class="meta-chip"><i class="fas fa-map-marker-alt"></i> Сочи · Краснодарский край</span>
+      </div>
+      <div class="btn-group">
+        <a href="#projects" class="btn btn-primary"><i class="fas fa-code"></i> Смотреть проекты</a>
+        <a href="https://t.me/AvedyanAV" target="_blank" rel="noopener noreferrer" class="btn btn-outline"><i class="fab fa-telegram-plane"></i> Telegram</a>
+        <a href="tel:+79182062942" class="btn btn-outline"><i class="fas fa-phone"></i> Позвонить</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="about">
+      <div class="container fade-up">
+        <h2><span class="comment">#</span> Обо мне</h2>
+        <div class="about-grid">
+          <div class="about-block">
+            <h3>Подход</h3>
+            <p>
+              Пишу чистый, читаемый код и оформляю понятную документацию. Быстро разбираюсь в чужой кодовой базе: умею дорабатывать, рефакторить и улучшать существующие решения. Опыт работы с данными — от SQL до PyTorch — помогает подходить к задачам аналитически.
+            </p>
+            <p style="margin-top: 1rem;">
+              Более 10 лет в роли менеджера развили системное мышление и навык доводить проекты до результата. Умею аргументировать технические решения на языке бизнеса.
+            </p>
+          </div>
+          <div class="about-block">
+            <h3>Ищу</h3>
+            <ul>
+              <li>Команду для долгосрочного роста в backend на Python</li>
+              <li>Масштабируемые и полезные сервисы</li>
+              <li>Формат: офис / гибрид / удалённо</li>
+              <li>Готов к переезду по Краснодарскому краю и командировкам</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="container fade-up">
+        <h2><span class="comment">#</span> Технологический стек</h2>
+        <p class="section-lead">Языки, фреймворки и инструменты из резюме — то, с чем работаю на практике.</p>
+
+        <div class="skill-group">
+          <h4><i class="fas fa-cube"></i> Языки и фреймворки</h4>
+          <div class="skills-cloud">
+            <span class="skill-badge" data-tech="python"><i class="devicon-python-plain colored"></i> Python</span>
+            <span class="skill-badge" data-tech="django"><i class="devicon-django-plain colored"></i> Django</span>
+            <span class="skill-badge" data-tech="drf"><i class="fas fa-exchange-alt" style="color:#a30000"></i> Django REST</span>
+            <span class="skill-badge" data-tech="fastapi"><i class="devicon-fastapi-plain colored"></i> FastAPI</span>
+            <span class="skill-badge" data-tech="flask"><i class="devicon-flask-original colored"></i> Flask</span>
+            <span class="skill-badge" data-tech="rest"><i class="fas fa-network-wired" style="color:#58a6ff"></i> REST API</span>
+          </div>
+        </div>
+
+        <div class="skill-group">
+          <h4><i class="fas fa-database"></i> Данные и фоновые задачи</h4>
+          <div class="skills-cloud">
+            <span class="skill-badge" data-tech="postgres"><i class="devicon-postgresql-plain colored"></i> PostgreSQL</span>
+            <span class="skill-badge" data-tech="sqlite"><i class="devicon-sqlite-plain colored"></i> SQLite</span>
+            <span class="skill-badge" data-tech="sql"><i class="fas fa-table" style="color:#336791"></i> SQL</span>
+            <span class="skill-badge" data-tech="celery"><i class="fas fa-tasks" style="color:#37814A"></i> Celery</span>
+            <span class="skill-badge" data-tech="redis"><i class="devicon-redis-plain colored"></i> Redis</span>
+          </div>
+        </div>
+
+        <div class="skill-group">
+          <h4><i class="fas fa-server"></i> Инфраструктура</h4>
+          <div class="skills-cloud">
+            <span class="skill-badge" data-tech="docker"><i class="devicon-docker-plain colored"></i> Docker</span>
+            <span class="skill-badge" data-tech="compose"><i class="fab fa-docker" style="color:#2496ED"></i> Docker-compose</span>
+            <span class="skill-badge" data-tech="nginx"><i class="devicon-nginx-original colored"></i> Nginx</span>
+            <span class="skill-badge" data-tech="linux"><i class="devicon-linux-plain colored"></i> Linux</span>
+            <span class="skill-badge" data-tech="git"><i class="devicon-git-plain colored"></i> Git</span>
+            <span class="skill-badge" data-tech="github"><i class="devicon-github-original colored"></i> GitHub</span>
+            <span class="skill-badge" data-tech="cicd"><i class="fas fa-rocket" style="color:#2088FF"></i> CI/CD</span>
+          </div>
+        </div>
+
+        <div class="skill-group">
+          <h4><i class="fas fa-vial"></i> Качество кода</h4>
+          <div class="skills-cloud">
+            <span class="skill-badge" data-tech="pytest"><i class="devicon-pytest-plain colored"></i> Pytest</span>
+            <span class="skill-badge" data-tech="flake8"><i class="fas fa-check-double" style="color:#3776AB"></i> Flake8</span>
+            <span class="skill-badge" data-tech="poetry"><i class="fas fa-feather-alt" style="color:#60A5FA"></i> Poetry</span>
+            <span class="skill-badge" data-tech="pycharm"><i class="devicon-pycharm-plain colored"></i> PyCharm</span>
+          </div>
+        </div>
+
+        <div class="skill-group">
+          <h4><i class="fas fa-brain"></i> Data &amp; ML · дополнительно</h4>
+          <div class="skills-cloud">
+            <span class="skill-badge" data-tech="pytorch"><i class="devicon-pytorch-original colored"></i> PyTorch</span>
+            <span class="skill-badge" data-tech="numpy"><i class="devicon-numpy-plain colored"></i> NumPy</span>
+            <span class="skill-badge" data-tech="telegram"><i class="fab fa-telegram" style="color:#26A5E4"></i> Telegram Bot</span>
+            <span class="skill-badge" data-tech="html"><i class="devicon-html5-plain colored"></i> HTML</span>
+            <span class="skill-badge" data-tech="css"><i class="devicon-css3-plain colored"></i> CSS</span>
+            <span class="skill-badge" data-tech="json"><i class="fas fa-brackets-curly" style="color:#F5A623"></i> JSON</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="container fade-up">
+        <h2><span class="comment">#</span> Проекты</h2>
+        <p class="section-lead">Коммерческие и учебные backend-проекты с полным циклом: архитектура, тесты, деплой.</p>
+        <div class="projects-grid">
+
+          <div class="project-card fade-up fade-up-delay-1">
+            <div class="project-icon"><i class="fab fa-telegram-plane"></i></div>
+            <div class="project-title">Telegram Booking Bot</div>
+            <div class="project-desc">Коммерческий бот записи клиентов на услуги: календарь, слоты, подтверждения и админ-панель.</div>
+            <ul class="project-highlights">
+              <li>Расчёт слотов с учётом длительности и защита от пересечений</li>
+              <li>Админка: расписание, услуги, активные и завершённые записи</li>
+              <li>Напоминания, подтверждение / отмена / перенос визита</li>
+            </ul>
+            <div class="project-tech">
+              <span class="tech-tag">Python</span>
+              <span class="tech-tag">python-telegram-bot</span>
+              <span class="tech-tag">Poetry</span>
+              <span class="tech-tag">Docker</span>
+              <span class="tech-tag">JSON</span>
+            </div>
+            <div class="project-links">
+              <a href="https://github.com/AvedyanAV/telegram_boot" target="_blank" rel="noopener noreferrer" class="btn"><i class="fab fa-github"></i> GitHub</a>
+            </div>
+          </div>
+
+          <div class="project-card fade-up fade-up-delay-2">
+            <div class="project-icon"><i class="fas fa-route"></i></div>
+            <div class="project-title">Grid Path RL Agent</div>
+            <div class="project-desc">DQN с нуля для поиска кратчайшего пути в GridWorld 5×5 с препятствиями — без готовых RL-библиотек.</div>
+            <ul class="project-highlights">
+              <li>Experience Replay и Target Network на PyTorch</li>
+              <li>ε-greedy стратегия и кастомная среда</li>
+              <li>Оптимальный путь за &lt;200 эпизодов, визуализация обучения</li>
+            </ul>
+            <div class="project-tech">
+              <span class="tech-tag">PyTorch</span>
+              <span class="tech-tag">NumPy</span>
+              <span class="tech-tag">Matplotlib</span>
+            </div>
+            <div class="project-links">
+              <a href="https://github.com/AvedyanAV/grid-path-rl-agent" target="_blank" rel="noopener noreferrer" class="btn"><i class="fab fa-github"></i> GitHub</a>
+            </div>
+          </div>
+
+          <div class="project-card fade-up fade-up-delay-3">
+            <div class="project-icon"><i class="fas fa-check-circle"></i></div>
+            <div class="project-title">Трекер привычек</div>
+            <div class="project-desc">REST API на DRF с Telegram-напоминаниями, Celery Beat, Swagger и unit-тестами.</div>
+            <ul class="project-highlights">
+              <li>CRUD, пагинация, публичные / приватные выборки</li>
+              <li>Периодические уведомления через Celery + Redis</li>
+              <li>Регистрация, авторизация, автодокументация API</li>
+            </ul>
+            <div class="project-tech">
+              <span class="tech-tag">DRF</span>
+              <span class="tech-tag">Celery</span>
+              <span class="tech-tag">Redis</span>
+              <span class="tech-tag">PostgreSQL</span>
+            </div>
+            <div class="project-links">
+              <a href="https://github.com/AvedyanAV/Habit_Tracker" target="_blank" rel="noopener noreferrer" class="btn"><i class="fab fa-github"></i> GitHub</a>
+            </div>
+          </div>
+
+          <div class="project-card fade-up fade-up-delay-4">
+            <div class="project-icon"><i class="fas fa-envelope-open-text"></i></div>
+            <div class="project-title">Сервис управления рассылками</div>
+            <div class="project-desc">Django-приложение для email-рассылок: модели, CRUD, статистика и ролевая модель доступа.</div>
+            <ul class="project-highlights">
+              <li>Клиенты, сообщения, рассылки, попытки отправки</li>
+              <li>Ручная отправка и модуль статистики</li>
+              <li>Роли «Пользователь» и «Менеджер»</li>
+            </ul>
+            <div class="project-tech">
+              <span class="tech-tag">Django</span>
+              <span class="tech-tag">ORM</span>
+              <span class="tech-tag">HTML/CSS</span>
+              <span class="tech-tag">Poetry</span>
+            </div>
+            <div class="project-links">
+              <a href="https://github.com/AvedyanAV/Mailing_List_management_Service" target="_blank" rel="noopener noreferrer" class="btn"><i class="fab fa-github"></i> GitHub</a>
+            </div>
+          </div>
+
+          <div class="project-card fade-up fade-up-delay-5">
+            <div class="project-icon"><i class="fas fa-chart-line"></i></div>
+            <div class="project-title">Анализ банковских операций</div>
+            <div class="project-desc">Бэкенд-сервис для обработки транзакций из Excel: категоризация, отчёты и JSON для веб-интерфейса.</div>
+            <ul class="project-highlights">
+              <li>Чистая архитектура: модули src и tests</li>
+              <li>Poetry, Flake8, конфигурация через .env</li>
+              <li>Unit-тесты для сервисов</li>
+            </ul>
+            <div class="project-tech">
+              <span class="tech-tag">Python</span>
+              <span class="tech-tag">Poetry</span>
+              <span class="tech-tag">Pytest</span>
+              <span class="tech-tag">Excel</span>
+            </div>
+            <div class="project-links">
+              <a href="https://github.com/AvedyanAV/Application_for_analyzing_banking_transactions" target="_blank" rel="noopener noreferrer" class="btn"><i class="fab fa-github"></i> GitHub</a>
+            </div>
+          </div>
+
+          <div class="project-card fade-up fade-up-delay-6">
+            <div class="project-icon"><i class="fas fa-search"></i></div>
+            <div class="project-title">Поиск вакансий на hh.ru</div>
+            <div class="project-desc">Интеграция с API hh.ru: получение вакансий, сохранение данных и удобная работа с результатами.</div>
+            <ul class="project-highlights">
+              <li>Разделение на src / tests</li>
+              <li>Poetry, Flake8, переменные окружения</li>
+              <li>Unit-тесты сервисов</li>
+            </ul>
+            <div class="project-tech">
+              <span class="tech-tag">Python</span>
+              <span class="tech-tag">REST API</span>
+              <span class="tech-tag">Poetry</span>
+              <span class="tech-tag">Pytest</span>
+            </div>
+            <div class="project-links">
+              <a href="https://github.com/AvedyanAV/Job_search_in_HH" target="_blank" rel="noopener noreferrer" class="btn"><i class="fab fa-github"></i> GitHub</a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <section id="career">
+      <div class="container fade-up">
+        <h2><span class="comment">&gt;</span> career.path</h2>
+        <p class="section-lead">Опыт работы — 2 года 7 месяцев. От автоматизации бизнеса до коммерческих Python-проектов.</p>
+
+        <div class="career-item fade-up">
+          <div class="career-date">Январь 2026 — настоящее время</div>
+          <div class="career-role">Python-разработчик</div>
+          <div class="career-company">Коммерческий проект · Сочи</div>
+          <p class="career-desc">Telegram Booking Bot — автоматизация записи клиентов: услуги, календарь, слоты, напоминания и админ-панель. Стек: Python, python-telegram-bot, Poetry, Docker, JSON.</p>
+        </div>
+
+        <div class="career-item fade-up">
+          <div class="career-date">Январь 2026 — настоящее время</div>
+          <div class="career-role">Python-разработчик / AI Agent Developer</div>
+          <div class="career-company">Проектная деятельность · Сочи</div>
+          <p class="career-desc">Grid Path RL Agent — самостоятельная реализация Deep Q-Network для поиска пути: нейросеть на PyTorch, Experience Replay, Target Network и визуализация обучения.</p>
+        </div>
+
+        <div class="career-item fade-up">
+          <div class="career-date">Январь 2025 — настоящее время</div>
+          <div class="career-role">Python-разработчик</div>
+          <div class="career-company">Проектная деятельность · Сочи</div>
+          <p class="career-desc">Линейка backend-проектов: анализ банковских транзакций, интеграция с API hh.ru, сервис email-рассылок на Django и трекер привычек на DRF + Celery + PostgreSQL. Чистая архитектура, Poetry, тесты, полный цикл от моделей до API.</p>
+        </div>
+
+        <div class="career-item fade-up">
+          <div class="career-date">Январь 2024 — настоящее время</div>
+          <div class="career-role">Менеджер по развитию и автоматизации</div>
+          <div class="career-company">ООО «Авто-Фара» · Сочи</div>
+          <p class="career-desc">Закупки и склад, первичная документация, работа с оптовыми клиентами, поддержка ПО интернет-магазина и бухгалтерии.</p>
+          <ul class="career-results">
+            <li>Система управления запасами — сокращение излишков на <strong>25%</strong></li>
+            <li>Перевод на ЭДО — ошибки в документах снизились на <strong>90%</strong></li>
+            <li>Запуск продаж с нуля на Авито, Ozon и Дром</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="education">
+      <div class="container fade-up">
+        <h2><span class="comment">#</span> Образование</h2>
+        <div class="edu-card">
+          <div class="edu-icon"><i class="fas fa-graduation-cap"></i></div>
+          <div>
+            <div class="edu-year">2026</div>
+            <div class="edu-title">Python-разработчик</div>
+            <div class="edu-place">Skypro · онлайн-университет · Москва</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container fade-up">
+        <h2><span class="comment">&gt;</span> Контакты</h2>
+        <p class="section-lead">Предпочтительный способ связи — телефон или Telegram.</p>
+        <div class="contact-links">
+          <a href="tel:+79182062942" class="contact-link">
+            <i class="fas fa-phone"></i>
+            <span>Телефон<span class="contact-sub">+7 (918) 206-29-42</span></span>
+          </a>
+          <a href="https://t.me/AvedyanAV" target="_blank" rel="noopener noreferrer" class="contact-link">
+            <i class="fab fa-telegram"></i>
+            <span>Telegram<span class="contact-sub">@AvedyanAV</span></span>
+          </a>
+          <a href="mailto:amajk577@mail.ru" class="contact-link">
+            <i class="fas fa-envelope"></i>
+            <span>Email<span class="contact-sub">amajk577@mail.ru</span></span>
+          </a>
+          <a href="https://github.com/AvedyanAV" target="_blank" rel="noopener noreferrer" class="contact-link">
+            <i class="fab fa-github"></i>
+            <span>GitHub<span class="contact-sub">AvedyanAV</span></span>
+          </a>
+          <a href="Аведян Амаяк.pdf" class="contact-link" download>
+            <i class="fas fa-file-pdf"></i>
+            <span>Резюме PDF<span class="contact-sub">скачать</span></span>
+          </a>
+        </div>
+        <p class="location-note">
+          <i class="fas fa-map-marker-alt"></i>
+          <span>Сочи · готов к удалённой, гибридной и офисной работе · переезд по Краснодарскому краю · командировки</span>
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <span class="code-font"><span class="keyword">print</span><span class="bracket">(</span><span class="string">"Hello, World!"</span><span class="bracket">)</span></span>
+      <span class="sub"># Powered by Python, coffee and mountains of Sochi</span>
+    </div>
+  </footer>
+
+  <script>
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 40);
+    }, { passive: true });
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+    document.querySelectorAll('.fade-up, .career-item').forEach(el => observer.observe(el));
+
+    const badgeObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        entry.target.querySelectorAll('.skill-badge').forEach((badge, i) => {
+          setTimeout(() => badge.classList.add('visible'), i * 45);
+        });
+        badgeObserver.unobserve(entry.target);
+      });
+    }, { threshold: 0.15 });
+
+    document.querySelectorAll('.skill-group').forEach(group => badgeObserver.observe(group));
+
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        const href = this.getAttribute('href');
+        if (!href || href === '#') return;
+        const target = document.querySelector(href);
+        if (!target) return;
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+  </script>
+</body>
+</html>
